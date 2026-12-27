@@ -122,15 +122,18 @@
     function start() {
       stop();
       el.classList.add("is-visible");
-      if (reducedMotionQuery.matches || !pageVisible) return;
+      if (!pageVisible) return;
       intervalId = window.setInterval(showNext, INTERVAL_MS);
     }
 
     if (visual) {
       visual.addEventListener("click", () => {
+        if (intervalId !== null) {
+          window.clearInterval(intervalId);
+          intervalId = null;
+        }
         showNext();
-        if (!reducedMotionQuery.matches && pageVisible) {
-          stop();
+        if (pageVisible) {
           intervalId = window.setInterval(showNext, INTERVAL_MS);
         }
       });
@@ -409,6 +412,7 @@
     });
   }, { passive: true });
 
+  // Remove o comentário redundante e inicia os axiomas imediatamente
   function initLayout() {
     palette = readPalette();
     if (ambient) ambient.refreshAlpha();
@@ -416,5 +420,6 @@
     start();
   }
 
+  if (heroAxioms) heroAxioms.start();
   window.requestAnimationFrame(initLayout);
 })();

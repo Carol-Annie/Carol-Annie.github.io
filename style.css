@@ -432,7 +432,7 @@ main.container {
 
 .hero-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 210px;
+  grid-template-columns: minmax(0, 1fr) 290px;
   align-items: center;
   gap: 2.25rem;
 }
@@ -476,35 +476,45 @@ main.container {
   line-height: 1.7;
 }
 
-/* Visual minimalista com busto de Aristóteles + axiomas animados */
+/* Visual minimalista com busto de Aristóteles sem fundo + axiomas animados
+   (mesma posição e área do grafo anterior: 290px × 285px) */
 .hero-visual {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 0.9rem;
+  width: 100%;
+  height: 285px;
+  gap: 0.65rem;
   user-select: none;
 }
 
 .hero-aristotle {
-  width: 184px;
-  height: 184px;
-  border-radius: 18px;
-  border: 1px solid var(--border);
-  object-fit: cover;
+  width: 220px;
+  height: 220px;
+  background-color: var(--accent);
+  -webkit-mask-image: url("aristotle-mask.png?v=3");
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  -webkit-mask-size: contain;
+  mask-image: url("aristotle-mask.png?v=3");
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: contain;
+  opacity: 0.92;
   cursor: pointer;
-  transition: transform 0.25s ease, border-color 0.25s ease;
+  transition: transform 0.25s ease, opacity 0.25s ease, background-color 0.2s ease;
 }
 
 .hero-aristotle:hover {
   transform: translateY(-2px);
-  border-color: var(--accent);
+  opacity: 1;
 }
 
 .hero-axiom {
   min-height: 1.5em;
   font-family: "Source Serif 4", "Cambria Math", "STIX Two Math", "Noto Sans Math", "Segoe UI Symbol", "Apple Symbols", "DejaVu Sans", Georgia, serif;
-  font-size: 1rem;
+  font-size: 1.02rem;
   font-style: italic;
   font-weight: 500;
   letter-spacing: 0.015em;
@@ -513,11 +523,11 @@ main.container {
   opacity: 0;
   transform: translateY(3px);
   cursor: pointer;
-  transition: opacity 0.45s ease, transform 0.45s ease;
+  transition: opacity 0.42s ease, transform 0.42s ease;
 }
 
 .hero-axiom.is-visible {
-  opacity: 0.94;
+  opacity: 0.95;
   transform: translateY(0);
 }
 
@@ -885,13 +895,13 @@ main.container {
   }
 
   .hero-visual {
-    gap: 0.65rem;
+    height: 195px;
+    gap: 0.55rem;
   }
 
   .hero-aristotle {
-    width: 140px;
-    height: 140px;
-    border-radius: 14px;
+    width: 150px;
+    height: 150px;
   }
 
   .timeline-item {

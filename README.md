@@ -9,7 +9,7 @@ Site estático minimalista construído com HTML, CSS e JavaScript puro, pronto p
 - `data.js` — **arquivo único com todo o conteúdo editável** (dados compartilhados + traduções em `pt`, `en` e `es`).
 - `app.js` — renderiza as seções a partir de `data.js`, detecta/persiste o idioma selecionado (`localStorage` e `?lang=pt|en|es`), controla o botão de tema e o painel expansível/cópia de BibTeX.
 - `logic.js` — sistema de animações de Lógicas de Descrição e Mudança de Crenças: reticulado interativo no topo (com pulsos de inferência, efeito de contração/reparo e axiomas) + símbolos espalhados pelas margens da página, adaptados ao modo claro/escuro e a `prefers-reduced-motion`.
-- `favicon.svg` — ícone minimalista na aba do navegador.
+- `favicon.png` / `favicon-32.png` / `apple-touch-icon.png` — ícone minimalista de Aristóteles na paleta do site.
 - `.nojekyll` — desativa o processamento Jekyll no GitHub Pages.
 
 ## Como personalizar

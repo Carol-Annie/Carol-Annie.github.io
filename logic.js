@@ -303,30 +303,32 @@
 
         if (idx === repairedEdge.index && !reducedMotionQuery.matches) {
           const phase = repairedEdge.timer / repairedEdge.duration;
-          const fade = 1 - Math.sin(phase * Math.PI) * 0.78;
-          ctx.setLineDash([3, 4]);
-          ctx.strokeStyle = rgba(palette.accent, 0.45 * fade);
+          const fade = 1 - Math.sin(phase * Math.PI) * 0.72;
+          ctx.setLineDash([4, 4]);
+          ctx.lineWidth = 1.25;
+          ctx.strokeStyle = rgba(palette.accent, 0.78 * fade);
           ctx.stroke();
 
           // Pequeno marcador "×" discreto indicando remoção/reparo
           if (phase > 0.15 && phase < 0.85) {
-            const xAlpha = Math.sin(((phase - 0.15) / 0.7) * Math.PI) * 0.65;
+            const xAlpha = Math.sin(((phase - 0.15) / 0.7) * Math.PI) * 0.92;
             ctx.setLineDash([]);
             ctx.fillStyle = palette.bg;
             ctx.beginPath();
-            ctx.arc(midX, midY, 5.5, 0, Math.PI * 2);
+            ctx.arc(midX, midY, 6, 0, Math.PI * 2);
             ctx.fill();
             ctx.fillStyle = rgba(palette.accent, xAlpha);
-            ctx.font = '500 10px "Inter", system-ui, sans-serif';
+            ctx.font = '600 11px "Inter", system-ui, sans-serif';
             ctx.textAlign = "center";
             ctx.textBaseline = "middle";
             ctx.fillText("×", midX, midY + 0.5);
           }
         } else if (boost > 0.05) {
-          ctx.strokeStyle = rgba(palette.accent, 0.22 + boost * 0.42);
+          ctx.lineWidth = 1.2;
+          ctx.strokeStyle = rgba(palette.accent, 0.42 + boost * 0.46);
           ctx.stroke();
         } else {
-          ctx.strokeStyle = rgba(palette.border, palette.isDark ? 0.92 : 0.95);
+          ctx.strokeStyle = rgba(palette.accent, palette.isDark ? 0.34 : 0.28);
           ctx.stroke();
         }
         ctx.restore();
@@ -342,13 +344,13 @@
           const fade = Math.sin(p.progress * Math.PI);
 
           ctx.beginPath();
-          ctx.arc(px, py, 2.4, 0, Math.PI * 2);
-          ctx.fillStyle = rgba(palette.accent, 0.78 * fade);
+          ctx.arc(px, py, 2.9, 0, Math.PI * 2);
+          ctx.fillStyle = rgba(palette.accent, 0.95 * fade);
           ctx.fill();
 
           ctx.beginPath();
-          ctx.arc(px, py, 5.5, 0, Math.PI * 2);
-          ctx.fillStyle = rgba(palette.accent, 0.16 * fade);
+          ctx.arc(px, py, 7, 0, Math.PI * 2);
+          ctx.fillStyle = rgba(palette.accent, 0.26 * fade);
           ctx.fill();
         });
       }
@@ -371,18 +373,18 @@
         if (n.accent || boost > 0.08) {
           ctx.beginPath();
           ctx.arc(n.x, n.y, radius, 0, Math.PI * 2);
-          ctx.strokeStyle = rgba(palette.accent, n.accent ? 0.24 + boost * 0.45 : boost * 0.42);
-          ctx.lineWidth = 1;
+          ctx.strokeStyle = rgba(palette.accent, n.accent ? 0.42 + boost * 0.48 : 0.18 + boost * 0.50);
+          ctx.lineWidth = n.accent ? 1.2 : 1;
           ctx.stroke();
         }
 
         ctx.font = `500 ${fontSize}px ${MATH_FONT}`;
         if (n.accent) {
-          ctx.fillStyle = rgba(palette.accent, 0.88 + boost * 0.12);
+          ctx.fillStyle = rgba(palette.accent, 1);
         } else if (boost > 0.05) {
-          ctx.fillStyle = rgba(palette.accent, 0.50 + boost * 0.45);
+          ctx.fillStyle = rgba(palette.accent, 0.74 + boost * 0.26);
         } else {
-          ctx.fillStyle = rgba(palette.muted, 0.82);
+          ctx.fillStyle = rgba(palette.accent, palette.isDark ? 0.72 : 0.68);
         }
         ctx.fillText(n.symbol, n.x, n.y + 0.5);
       });
@@ -390,10 +392,10 @@
       // 4. Micro-axioma animado na base do visual
       const axiomText = AXIOMS[axiomIndex];
       const axiomAlpha = reducedMotionQuery.matches
-        ? 0.55
-        : Math.sin((axiomTimer / AXIOM_CYCLE) * Math.PI) * 0.72;
-      ctx.font = `italic 400 ${compact ? 11.5 : 12.5}px ${MATH_FONT}`;
-      ctx.fillStyle = rgba(palette.muted, Math.min(0.75, axiomAlpha));
+        ? 0.80
+        : Math.sin((axiomTimer / AXIOM_CYCLE) * Math.PI) * 0.92;
+      ctx.font = `italic 500 ${compact ? 12 : 13}px ${MATH_FONT}`;
+      ctx.fillStyle = rgba(palette.accent, Math.min(0.92, axiomAlpha));
       ctx.fillText(axiomText, width / 2, height - (compact ? 10 : 12));
     }
 
@@ -494,8 +496,8 @@
           rot: (r4 - 0.5) * 0.22,
           inMargin,
           baseAlpha: inMargin
-            ? (palette.isDark ? 0.13 : 0.14) + r3 * 0.08
-            : (palette.isDark ? 0.055 : 0.06) + r3 * 0.03
+            ? (palette.isDark ? 0.30 : 0.28) + r3 * 0.14
+            : (palette.isDark ? 0.11 : 0.10) + r3 * 0.05
         });
       }
     }
@@ -526,8 +528,8 @@
       items.forEach((it, idx) => {
         const r3 = seeded(idx * 3 + 3);
         it.baseAlpha = it.inMargin
-          ? (palette.isDark ? 0.13 : 0.14) + r3 * 0.08
-          : (palette.isDark ? 0.055 : 0.06) + r3 * 0.03;
+          ? (palette.isDark ? 0.30 : 0.28) + r3 * 0.14
+          : (palette.isDark ? 0.11 : 0.10) + r3 * 0.05;
       });
     }
 
@@ -579,7 +581,7 @@
           if (!positions[j].inMargin) continue;
           const dist = Math.hypot(positions[i].x - positions[j].x, positions[i].y - positions[j].y);
           if (dist < 130) {
-            const alpha = (1 - dist / 130) * (palette.isDark ? 0.14 : 0.12);
+            const alpha = (1 - dist / 130) * (palette.isDark ? 0.28 : 0.24);
             ctx.beginPath();
             ctx.moveTo(positions[i].x, positions[i].y);
             ctx.lineTo(positions[j].x, positions[j].y);

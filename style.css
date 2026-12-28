@@ -474,10 +474,14 @@ main.container {
   color: var(--text);
   font-size: 0.985rem;
   line-height: 1.7;
+  text-align: justify;
+  text-justify: inter-word;
+  -webkit-hyphens: auto;
+  hyphens: auto;
 }
 
-/* Visual minimalista com busto de Aristóteles sem fundo + axiomas animados
-   (mesma posição e área do grafo anterior: 290px × 285px) */
+/* Visual minimalista com bustos de Sócrates e Aristóteles + coruja de Atenas
+   + axiomas animados (mesma posição e área lateral: 290px × 285px) */
 .hero-visual {
   display: flex;
   flex-direction: column;
@@ -490,14 +494,14 @@ main.container {
 }
 
 .hero-aristotle {
-  width: 220px;
-  height: 220px;
+  width: 280px;
+  height: 222px;
   background-color: var(--accent);
-  -webkit-mask-image: url("aristotle-mask.png?v=3");
+  -webkit-mask-image: url("philosophers-owl-mask.png?v=1");
   -webkit-mask-repeat: no-repeat;
   -webkit-mask-position: center;
   -webkit-mask-size: contain;
-  mask-image: url("aristotle-mask.png?v=3");
+  mask-image: url("philosophers-owl-mask.png?v=1");
   mask-repeat: no-repeat;
   mask-position: center;
   mask-size: contain;
@@ -895,13 +899,13 @@ main.container {
   }
 
   .hero-visual {
-    height: 195px;
+    height: 225px;
     gap: 0.55rem;
   }
 
   .hero-aristotle {
-    width: 150px;
-    height: 150px;
+    width: 220px;
+    height: 174px;
   }
 
   .timeline-item {

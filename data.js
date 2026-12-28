@@ -166,7 +166,7 @@ window.SITE_DATA = {
       profile: {
         eyebrow: "São Paulo, Brasil",
         role: "Mestranda em Ciência da Computação · IME-USP",
-        bio: "Sou mestranda no Instituto de Matemática, Estatística e Ciência da Computação da Universidade de São Paulo (IME-USP), pesquisando na interseção entre Mudança de Crenças (Belief Change), Lógicas de Descrição e Reparo de Ontologias, sob orientação da Prof.ª Dr.ª Renata Wassermann. Meus interesses incluem Representação e Raciocínio de Conhecimento, Ontologias e Inteligência Artificial Neurosimbólica."
+        bio: "Sou mestranda em Ciência da Computação no IME-USP (orientada pela Prof.ª Renata Wassermann), pesquisando na interseção entre Mudança de Crenças, Lógicas de Descrição e Reparo de Ontologias, com interesse em Representação de Conhecimento e IA Neurossimbólica. Graduada pela UFC, já atuei como engenheira de dados (ETL) em uma empresa americana de tecnologia e hoje também sou facilitadora na UNIVESP, enquanto curso especialização em processos didático-pedagógicos para EAD."
       },
       education: [
         {
@@ -246,7 +246,7 @@ window.SITE_DATA = {
       profile: {
         eyebrow: "São Paulo, Brazil",
         role: "MSc Student in Computer Science · IME-USP",
-        bio: "I am a Master's student at the Institute of Mathematics, Statistics and Computer Science, University of São Paulo (IME-USP), conducting research at the intersection of Belief Change, Description Logics, and Ontology Repair under the supervision of Prof. Renata Wassermann. My research interests focus on Knowledge Representation and Reasoning, Ontologies, and Neurosymbolic AI."
+        bio: "I am a Master's student in Computer Science at IME-USP (advised by Prof. Renata Wassermann), researching at the intersection of Belief Change, Description Logics, and Ontology Repair, with interests in Knowledge Representation and Neurosymbolic AI. A UFC graduate, I previously worked as a data engineer (ETL) at an American technology company and am currently also a facilitator at UNIVESP, while pursuing a specialization in didactic-pedagogical processes for distance education."
       },
       education: [
         {
@@ -326,7 +326,7 @@ window.SITE_DATA = {
       profile: {
         eyebrow: "São Paulo, Brasil",
         role: "Estudiante de Maestría en Ciencias de la Computación · IME-USP",
-        bio: "Soy estudiante de maestría en el Instituto de Matemática, Estadística y Ciencias de la Computación de la Universidad de São Paulo (IME-USP), donde investigo en la intersección entre Cambio de Creencias (Belief Change), Lógicas Descriptivas y Reparación de Ontologías bajo la orientación de la Prof.ª Dra. Renata Wassermann. Mis intereses se centran en Representación y Razonamiento del Conocimiento, Ontologías e IA Neurosimbólica."
+        bio: "Soy estudiante de maestría en Ciencias de la Computación en el IME-USP (orientada por la Prof.ª Renata Wassermann), donde investigo en la intersección entre Cambio de Creencias, Lógicas Descriptivas y Reparación de Ontologías, con interés en Representación del Conocimiento e IA Neurosimbólica. Graduada de la UFC, trabajé anteriormente como ingeniera de datos (ETL) en una empresa estadounidense de tecnología y hoy también soy facilitadora en la UNIVESP, mientras curso una especialización en procesos didáctico-pedagógicos para educación a distancia."
       },
       education: [
         {
